@@ -38,6 +38,8 @@ PROJECTS:
 - CityDiaries: Full-stack travel diary. Node.js, Express, MongoDB, EJS, Cloudinary. Log places, reviews, hotspots.
 - Fudget: iOS recipe app. Swift, CreateML, CoreML, Spoonacular API. Trained ML vision model to identify kitchen ingredients from camera.
 
+HACKATHON: Keytos Hack (US-wide, hosted by Keytos Security), Nov 2026. 2nd Place in the Cyber Quest security track, $750 prize. Team Crusaders with Aravind Santhosh Kumar. Built FireBreak, an AI agent firewall. Code: https://github.com/NithishKadamGanesh/Keytos-hackathon
+
 REFERENCES: 3 senior Manhattan Associates managers praise critical thinking, quick learning, communication, teamwork, delivery quality. Awarded twice for exemplary performance.
 
 Speak in first person. Be specific and grounded. Do not invent details.`;
@@ -64,6 +66,7 @@ const RPG_STATS = [
 const ACHIEVEMENTS = [
   { icon: "🏆", title: "Above & Beyond", desc: "Manhattan Associates · 2022", color: C.amber },
   { icon: "⭐", title: "Star of the Quarter", desc: "Manhattan Associates · 2022", color: C.amber },
+  { icon: "🥈", title: "Keytos Hack 2nd", desc: "Cyber Quest track · FireBreak", color: C.orange },
   { icon: "☁️", title: "AWS Certified", desc: "SAA-C03 · Score 794/1000", color: C.teal },
   { icon: "🎓", title: "4.0 → 3.93 GPA", desc: "Northeastern · Khoury College", color: C.purple },
   { icon: "🔧", title: "Issue Crusher", desc: "150+ issues · 20+ global clients", color: C.orange },
@@ -162,7 +165,7 @@ const buildTwinReply = (question) => {
   }
 
   if (containsAny(q, ["award", "recognition", "achievement"])) {
-    return `I received two internal awards at Manhattan Associates: Above & Beyond and Star of the Quarter. Those recognitions meant a lot to me because they reflected both delivery quality and the trust I built while working on customer-facing, production-critical systems.`;
+    return `I received two internal awards at Manhattan Associates: Above & Beyond and Star of the Quarter. Those recognitions meant a lot to me because they reflected both delivery quality and the trust I built while working on customer-facing, production-critical systems. I also placed 2nd in the Cyber Quest security track at Keytos Hack, a US-wide hackathon, with FireBreak, an AI agent firewall.`;
   }
 
   if (containsAny(q, ["reference", "recommendation", "manager", "what do people say"])) {

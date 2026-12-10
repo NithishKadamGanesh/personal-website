@@ -360,6 +360,29 @@ main{width:min(calc(100% - 2rem),var(--max-width));margin:1.2rem auto 0}
 .skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .skill-group-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.65rem}
 
+.hackathon-card{display:grid;gap:1rem;border-color:rgba(255,143,216,.22);background:radial-gradient(circle at top right,rgba(255,143,216,.1),transparent 45%),radial-gradient(circle at bottom left,rgba(130,243,255,.07),transparent 40%),rgba(255,255,255,.03)}
+.hackathon-head{display:flex;justify-content:space-between;gap:1rem;align-items:start}
+.hackathon-head h3{margin:.1rem 0 .3rem}
+.hackathon-meta{margin:0;color:var(--muted);font-size:.9rem}
+.hackathon-badge{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;border:1px solid rgba(255,143,216,.3);border-radius:16px;background:rgba(255,143,216,.07);white-space:nowrap}
+.hackathon-medal{font-size:1.6rem;line-height:1}
+.hackathon-badge strong{display:block;font-size:.95rem}
+.hackathon-badge span{display:block;color:var(--muted);font-size:.78rem}
+.hackathon-summary{margin:0;color:var(--muted);line-height:1.6}
+.hackathon-photos{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-auto-rows:clamp(200px,22vw,290px);gap:.75rem}
+.hackathon-photo{position:relative;display:block;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:rgba(2,6,12,.6);color:inherit;font:inherit;cursor:zoom-in;height:100%;transition:transform 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.hackathon-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 260ms ease}
+.hackathon-photo:hover img,.hackathon-photo:focus-visible img{transform:scale(1.04)}
+.hackathon-zoom{position:absolute;top:.6rem;right:.6rem;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(3,7,15,.66);color:var(--text);backdrop-filter:blur(6px);transition:border-color 180ms ease,background 180ms ease,transform 180ms ease}
+.hackathon-zoom svg{width:16px;height:16px;display:block}
+.hackathon-photo:hover .hackathon-zoom,.hackathon-photo:focus-visible .hackathon-zoom{border-color:rgba(255,143,216,.55);background:rgba(255,143,216,.22);transform:scale(1.08)}
+.hackathon-photo:first-child img{object-fit:cover;object-position:left center}
+.hackathon-caption{position:absolute;left:0;right:0;bottom:0;padding:.55rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left;background:linear-gradient(0deg,rgba(3,7,15,.88),transparent)}
+.hackathon-photo:hover,.hackathon-photo:focus-visible{transform:translateY(-3px);border-color:rgba(255,143,216,.4);box-shadow:0 18px 50px rgba(0,0,0,.28);outline:0}
+.hackathon-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.hackathon-hint{margin-left:auto;color:var(--muted);font-size:.78rem;letter-spacing:.04em}
+.hackathon-link{display:inline-flex;align-items:center;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:700;font-size:.85rem;transition:transform 180ms ease,border-color 180ms ease,background 180ms ease}
+.hackathon-link:hover,.hackathon-link:focus-visible{transform:translateY(-2px);border-color:rgba(255,143,216,.4);background:rgba(255,143,216,.08);outline:0}
 .mini-awards{display:grid;gap:.85rem}
 .side-by-side-awards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mini-award{display:grid;grid-template-columns:92px 1fr;gap:.9rem;align-items:center;width:100%;padding:.75rem;border:1px solid rgba(130,243,255,.12);border-radius:18px;background:rgba(255,255,255,.025);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform 180ms ease,border-color 180ms ease,background 180ms ease,box-shadow 180ms ease}
@@ -381,6 +404,12 @@ body.lightbox-open{overflow:hidden}
 .certificate-open-link:hover,.certificate-close:hover,.certificate-open-link:focus-visible,.certificate-close:focus-visible{transform:translateY(-2px);border-color:rgba(130,243,255,.34);background:rgba(130,243,255,.08);outline:0}
 .certificate-image-frame{min-height:0;display:grid;place-items:center;overflow:auto;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:radial-gradient(circle at top,rgba(130,243,255,.08),transparent 34%),rgba(2,6,12,.72)}
 .certificate-image-frame img{max-width:100%;max-height:72vh;border-radius:16px;box-shadow:0 22px 70px rgba(0,0,0,.45);background:#fff}
+.certificate-image-frame{position:relative}
+.certificate-lightbox.is-gallery .certificate-image-frame img{background:transparent}
+.lightbox-nav{position:absolute;top:50%;z-index:2;width:48px;height:48px;display:grid;place-items:center;padding:0 0 .2rem;transform:translateY(-50%);border:1px solid var(--line);border-radius:999px;background:rgba(7,11,20,.78);color:var(--text);font:inherit;font-size:2rem;line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:border-color 180ms ease,background 180ms ease}
+.lightbox-nav[hidden]{display:none}
+.lightbox-prev{left:1rem}.lightbox-next{right:1rem}
+.lightbox-nav:hover,.lightbox-nav:focus-visible{border-color:rgba(255,143,216,.5);background:rgba(255,143,216,.16);outline:0}
 
 .docs-preview-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1rem;align-items:start}
 .docs-list{display:grid;gap:.65rem}
@@ -426,9 +455,15 @@ body.lightbox-open{overflow:hidden}
   .mid-card{top:auto;right:.5rem;bottom:8.5rem}
   .low-card{left:.5rem;bottom:0}
   .side-by-side-awards{grid-template-columns:1fr}
+  .hackathon-head{flex-direction:column}
+  .hackathon-photos{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .hackathon-photo:first-child{grid-column:1/-1}
   .mini-award{grid-template-columns:1fr}
   .certificate-modal-head{flex-direction:column}
   .certificate-actions{justify-content:flex-start}
   .certificate-image-frame{padding:.65rem}
   .certificate-image-frame img{max-height:64vh}
+  .lightbox-nav{width:40px;height:40px;font-size:1.6rem}
+  .lightbox-prev{left:.4rem}.lightbox-next{right:.4rem}
+  .hackathon-hint{margin-left:0;width:100%}
 }
