@@ -18,7 +18,7 @@ const siteData = {
   },
   metrics: [
     { value: "🥉", label: "State amateur boxing bronze medal", isText: true },
-    { value: 140, label: "Arcanum registrations and 90+ concurrent users", decimals: 0, suffix: "+" },
+    { value: "🥈", label: "2nd place · Keytos US-wide Hackathon · $750 prize", isText: true },
     { value: 2, label: "Work awards", decimals: 0 },
     { value: 794, label: "AWS score", decimals: 0 },
   ],
@@ -146,6 +146,27 @@ const siteData = {
     { title: "Above & Beyond", date: "Apr 2022", image: "/above&Beyond.jpg" },
     { title: "Star of the Quarter", date: "Jan 2023", image: "/starOfTheQuarter.jpg" },
   ],
+  hackathon: {
+    event: "Keytos Hack",
+    track: "Cyber Quest",
+    placement: "2nd Place",
+    prize: "$750",
+    date: "Nov 2026",
+    project: "FireBreak",
+    team: "Crusaders",
+    teammates: ["Nithish Kadam Ganesh", "Aravind Santhosh Kumar"],
+    summary:
+      "Placed 2nd in the Cyber Quest security track at Keytos Hack, a US-wide hackathon hosted by Keytos Security. As team Crusaders, Aravind Santhosh Kumar and I built FireBreak, an AI agent firewall.",
+    photos: [
+      { src: "/keytos-podium.jpg", caption: "Cyber Quest winners board" },
+      { src: "/keytos-team-check.jpg", caption: "Team Crusaders with the prize" },
+      { src: "/keytos-swag.jpg", caption: "Keytos winner swag" },
+    ],
+    links: [
+      { label: "Code", href: "https://github.com/NithishKadamGanesh/Keytos-hackathon" },
+      { label: "Demo", href: "https://drive.google.com/file/d/1vflyAeXWBW-k6MGsOfQbt8TGpZCU2G6u/view?usp=sharing" },
+    ],
+  },
   experience: [
     {
       role: "Full-Stack Developer Intern",
@@ -258,6 +279,10 @@ const icons = {
 const twinReply = (question) => {
   const q = question.toLowerCase();
 
+  if (containsAny(q, ["hackathon", "keytos", "firebreak", "cyber quest", "crusaders"])) {
+    return "I placed 2nd in the Cyber Quest security track at Keytos Hack, a US-wide hackathon hosted by Keytos Security, and won $750. My teammate Aravind Santhosh Kumar and I competed as team Crusaders and built FireBreak, an AI agent firewall. You can find the photos, code, and demo in the Hackathon section.";
+  }
+
   if (containsAny(q, ["hello", "hi", "introduce", "who are you", "about"])) {
     return "Hi, I'm Nithish. I'm an MS CS student at Northeastern, an ex-Manhattan Associates engineer, AWS Certified, and someone who enjoys building backend systems, full-stack products, and projects you can actually explore on GitHub.";
   }
@@ -283,7 +308,7 @@ const twinReply = (question) => {
     return "Arcanum is a hosted Northeastern puzzle platform I worked on across both frontend and backend. It handled 140+ registrations, 90+ active concurrent users, and 12K+ submissions in about 10 hours. The frontend used React, Vite, Tailwind CSS, React Router, Axios, and Three.js-style immersive scenes for ten trials, while the backend used FastAPI, SQLAlchemy, Alembic, PostgreSQL, JWT auth, OTP verification, rate limiting, leaderboards, hint systems, and special interaction endpoints. One of the most interesting backend pieces was the answer-feedback layer, which used sentence-transformer embeddings, a vector distance calculator, and RapidFuzz to tell players whether they were very close, warm, or cold when they submitted incorrect answers.";
   }
   if (containsAny(q, ["award", "recognition"])) {
-    return "I received Above & Beyond and Star of the Quarter at Manhattan Associates. Those recognitions reflect production impact and engineering trust.";
+    return "I received Above & Beyond and Star of the Quarter at Manhattan Associates, which reflect production impact and engineering trust. I also placed 2nd in the Cyber Quest track at Keytos Hack, a US-wide hackathon, with FireBreak, an AI agent firewall.";
   }
   if (containsAny(q, ["skill", "stack", "tech"])) {
     return "My stack includes Java, C++, Go, TypeScript, JavaScript, PHP, SQL, and Swift, plus Spring Boot, Node.js, Express, React Native, Laravel, AWS, Docker, Kubernetes, Terraform, RabbitMQ, Kafka, and Redis.";
@@ -431,6 +456,49 @@ app.innerHTML = `
         ${d.projects.map((_, i) => `<button class="carousel-dot${i === 0 ? " active" : ""}" aria-label="Project ${i + 1}"></button>`).join("")}
       </div>
     </div>
+  </section>
+
+  <section class="flow-section hackathon-section" id="hackathon" data-reveal>
+    <div class="section-headline">
+      <div>
+        <div class="eyebrow">Hackathon</div>
+        <h2>Built against the clock.</h2>
+      </div>
+      <p>A security prototype built in a hackathon sprint that landed on a US-wide podium.</p>
+    </div>
+      <article class="full-card hackathon-card">
+        <div class="hackathon-head">
+          <div>
+            <div class="bento-label pink">Security Track</div>
+            <h3>${d.hackathon.event} &middot; ${d.hackathon.track} Track</h3>
+            <p class="hackathon-meta">${d.hackathon.project} &middot; Team ${d.hackathon.team} &middot; ${d.hackathon.date}</p>
+          </div>
+          <div class="hackathon-badge">
+            <span class="hackathon-medal" aria-hidden="true">&#129352;</span>
+            <div><strong>${d.hackathon.placement}</strong><span>${d.hackathon.prize} prize</span></div>
+          </div>
+        </div>
+        <p class="hackathon-summary">${d.hackathon.summary}</p>
+        <div class="hackathon-photos">
+          ${d.hackathon.photos
+            .map(
+              (photo, index) => `
+                <button class="hackathon-photo" type="button" data-hack-photo="${index}" aria-label="Enlarge photo: ${photo.caption}">
+                  <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+                  <span class="hackathon-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="hackathon-caption">${photo.caption}</span>
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+        <div class="hackathon-links">
+          ${d.hackathon.links
+            .map((link) => `<a class="hackathon-link" href="${link.href}" ${linkAttrs(link.href)}>${link.label === "Code" ? "View code" : "Watch demo"}</a>`)
+            .join("")}
+          <span class="hackathon-hint">Click any photo to enlarge</span>
+        </div>
+      </article>
   </section>
 
   <section class="flow-section" id="mosaic" data-reveal>
@@ -670,7 +738,7 @@ app.innerHTML = `
     <article class="certificate-modal">
       <div class="certificate-modal-head">
         <div>
-          <div class="bento-label amber">Certificate Preview</div>
+          <div class="bento-label amber" id="certificateLightboxLabel">Certificate Preview</div>
           <h3 id="certificateLightboxTitle">Certificate</h3>
           <p id="certificateLightboxDate"></p>
         </div>
@@ -681,6 +749,8 @@ app.innerHTML = `
       </div>
       <div class="certificate-image-frame">
         <img id="certificateLightboxImage" src="" alt="" />
+        <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-step="-1" aria-label="Previous photo" hidden>&#8249;</button>
+        <button class="lightbox-nav lightbox-next" type="button" data-lightbox-step="1" aria-label="Next photo" hidden>&#8250;</button>
       </div>
     </article>
   </div>
@@ -832,6 +902,18 @@ const certificateTitle = document.querySelector("#certificateLightboxTitle");
 const certificateDate = document.querySelector("#certificateLightboxDate");
 const certificateOpen = document.querySelector("#certificateLightboxOpen");
 const certificateCloseButtons = document.querySelectorAll("[data-certificate-close]");
+const certificateLabel = document.querySelector("#certificateLightboxLabel");
+const hackathonPhotoButtons = document.querySelectorAll("[data-hack-photo]");
+const lightboxNavButtons = document.querySelectorAll("[data-lightbox-step]");
+let lightboxGalleryIndex = null;
+
+const setGalleryMode = (enabled) => {
+  if (!enabled) lightboxGalleryIndex = null;
+  certificateLightbox?.classList.toggle("is-gallery", enabled);
+  lightboxNavButtons.forEach((button) => {
+    button.hidden = !enabled;
+  });
+};
 
 fullTabButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -852,13 +934,16 @@ const closeCertificateLightbox = () => {
   if (!certificateLightbox) return;
   certificateLightbox.hidden = true;
   document.body.classList.remove("lightbox-open");
+  setGalleryMode(false);
 };
 
-const openCertificateLightbox = (award) => {
+const openCertificateLightbox = (award, label = "Certificate Preview", altText) => {
   if (!award || !certificateLightbox) return;
+  setGalleryMode(false);
+  if (certificateLabel) certificateLabel.textContent = label;
   if (certificateImage) {
     certificateImage.src = award.image;
-    certificateImage.alt = `${award.title} certificate`;
+    certificateImage.alt = altText || `${award.title} certificate`;
   }
   if (certificateTitle) certificateTitle.textContent = award.title;
   if (certificateDate) certificateDate.textContent = award.date;
@@ -872,6 +957,46 @@ certificateButtons.forEach((button) => {
   button.addEventListener("click", () => {
     openCertificateLightbox(d.awards[Number(button.dataset.certificateIndex)]);
   });
+});
+
+const showHackathonPhoto = (index) => {
+  const photos = d.hackathon.photos;
+  if (!photos.length) return;
+  const safeIndex = (index + photos.length) % photos.length;
+  const photo = photos[safeIndex];
+  const wasOpen = certificateLightbox && !certificateLightbox.hidden;
+  openCertificateLightbox(
+    {
+      title: `${d.hackathon.event} - ${d.hackathon.placement}`,
+      date: `${photo.caption} (${safeIndex + 1} of ${photos.length})`,
+      image: photo.src,
+    },
+    "Hackathon Photo",
+    photo.caption
+  );
+  lightboxGalleryIndex = safeIndex;
+  setGalleryMode(photos.length > 1);
+  lightboxGalleryIndex = safeIndex;
+  if (wasOpen) certificateLightbox.querySelector(".lightbox-next")?.focus();
+};
+
+hackathonPhotoButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    showHackathonPhoto(Number(button.dataset.hackPhoto));
+  });
+});
+
+lightboxNavButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (lightboxGalleryIndex === null) return;
+    showHackathonPhoto(lightboxGalleryIndex + Number(button.dataset.lightboxStep));
+  });
+});
+
+window.addEventListener("keydown", (event) => {
+  if (!certificateLightbox || certificateLightbox.hidden || lightboxGalleryIndex === null) return;
+  if (event.key === "ArrowRight") showHackathonPhoto(lightboxGalleryIndex + 1);
+  if (event.key === "ArrowLeft") showHackathonPhoto(lightboxGalleryIndex - 1);
 });
 
 certificateCloseButtons.forEach((button) => {
